@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>togepi</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#FFF5F7;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    overflow:hidden;
+    font-family:'Patrick Hand', cursive;
+}
+
+img{
+    width:360px;
+    margin-bottom:25px;
+    user-select:none;
+    pointer-events:none;
+}
+
+h1{
+    font-size:42px;
+    font-weight:normal;
+    color:#6f6f6f;
+    min-height:60px;
+}
+
+p{
+    margin-top:8px;
+    font-size:24px;
+    color:#777;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<img src="https://raw.githubusercontent.com/stephanieran/valentines/refs/heads/main/assets/images/togepi-and-pikachu.gif" alt="Togepi y Pikachu">
+
+<h1 id="texto"></h1>
+
+<p id="subtexto"></p>
+
+<script>
+
+const mensaje = "¡Capturada! (•̀ᴗ•́)و ̑̑";
+const texto = document.getElementById("texto");
+const subtexto = document.getElementById("subtexto");
+
+let i = 0;
+
+function escribir(){
+
+    if(i < mensaje.length){
+
+        texto.textContent += mensaje.charAt(i);
+        i++;
+
+        setTimeout(escribir, 65);
+
+    }else{
+
+        setTimeout(()=>{
+            subtexto.textContent = "Ahora ya no te dejo escapar.";
+        },300);
+
+    }
+
+}
+
+window.onload = escribir;
+
+</script>
+
+</body>
+</html>

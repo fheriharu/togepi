@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>togepi</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#FFF5F7;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:'Patrick Hand', cursive;
+}
+
+.container{
+    text-align:center;
+}
+
+img{
+    width:360px;
+    margin-bottom:25px;
+    user-select:none;
+    pointer-events:none;
+}
+
+h1{
+    font-size:40px;
+    font-weight:normal;
+    color:#444;
+    margin-bottom:35px;
+}
+
+.botones{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+}
+
+button{
+    width:110px;
+    height:50px;
+    border:none;
+    border-radius:12px;
+    font-size:30px;
+    font-family:'Patrick Hand', cursive;
+    cursor:pointer;
+    box-shadow:0 5px 12px rgba(0,0,0,.15);
+    transition:transform .2s;
+}
+
+#si{
+    background:#A8D8B9;
+    color:#2F4F2F;
+}
+
+#si:hover{
+    transform:scale(1.08);
+}
+
+#placeholder{
+    width:110px;
+    height:50px;
+}
+
+#no{
+    background:#F3B6C4;
+    color:#7A3B53;
+    position:fixed;
+    transition:
+        left .30s cubic-bezier(.22,1,.36,1),
+        top .30s cubic-bezier(.22,1,.36,1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="https://raw.githubusercontent.com/stephanieran/valentines/refs/heads/main/assets/images/togepi-love.gif" alt="Togepi">
+
+    <h1>
+        ¿Quieres ser mi Togepi para siempre? (˶ᵔ ᵕ ᵔ˶)
+    </h1>
+
+    <div class="botones">
+        <button id="si">Sí</button>
+        <div id="placeholder"></div>
+    </div>
+
+</div>
+
+<button id="no">No</button>
+
+<script>
+
+const botonNo = document.getElementById("no");
+const placeholder = document.getElementById("placeholder");
+
+window.addEventListener("load",()=>{
+
+    const rect = placeholder.getBoundingClientRect();
+
+    botonNo.style.left = rect.left + "px";
+    botonNo.style.top = rect.top + "px";
+
+});
+
+function moverBoton(){
+
+    const margen = 20;
+
+    const ancho = window.innerWidth - botonNo.offsetWidth - margen;
+    const alto = window.innerHeight - botonNo.offsetHeight - margen;
+
+    const x = Math.random() * ancho + margen/2;
+    const y = Math.random() * alto + margen/2;
+
+    botonNo.style.left = x + "px";
+    botonNo.style.top = y + "px";
+
+}
+
+botonNo.addEventListener("mouseenter", moverBoton);
+
+document.getElementById("si").addEventListener("click",()=>{
+
+    window.location.href="amor.html";
+
+});
+
+</script>
+
+</body>
+</html>
